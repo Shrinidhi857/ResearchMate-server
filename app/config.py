@@ -27,3 +27,7 @@ class Config:
     # S3 Storage (PDFs)
     AWS_S3_BUCKET = os.getenv('AWS_S3_BUCKET', 'researchmate-documents')
     AWS_REGION    = os.getenv('AWS_REGION', 'ap-south-1')
+
+    # Gemini AI Model & Key
+    GEMINI_API_KEY = os.getenv('GEMINI_API_KEY')
+    GEMINI_MODEL   = os.getenv('GEMINI_MODEL', 'gemini-2.5-flash')

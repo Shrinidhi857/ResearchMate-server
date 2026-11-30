@@ -15,7 +15,7 @@ class Config:
     PORT = int(os.getenv("PORT", 8000))
     LLM_PROVIDER = os.getenv("LLM_PROVIDER", LLMProvider.GEMINI)
     GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-    GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-1.5-flash")
+    GEMINI_MODEL = os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
     CORS_ORIGINS = os.getenv("CORS_ORIGINS", "*").split(",")
 class AgentConfig:
     """Centralized configuration for agent behavior and limits"""

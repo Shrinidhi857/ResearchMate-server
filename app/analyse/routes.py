@@ -65,8 +65,9 @@ async def stream_analysis(
             await asyncio.sleep(0.5)
 
             try:
+                model_name = os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
                 llm = ChatGoogleGenerativeAI(
-                    model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+                    model=model_name,
                     api_key=os.getenv("GEMINI_API_KEY"),
                     temperature=0.7
                 )

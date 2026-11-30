@@ -12,8 +12,9 @@ def format_docs(docs):
 def asking_llm(retriever, userQuestion):
     prompt = hub.pull("rlm/rag-prompt")
 
+    model_name = os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
     model = ChatGoogleGenerativeAI(
-        model="gemini-2.5-flash",
+        model=model_name,
         google_api_key=os.getenv("GEMINI_API_KEY"),
         temperature=0
     )

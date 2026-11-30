@@ -9,8 +9,8 @@ class BaseLLM(ABC):
         pass
 
 class GeminiLLM(BaseLLM):
-    def __init__(self, model: str = "gemini-2.5-flash", api_key: str = None):
-        self.model = model
+    def __init__(self, model: str = None, api_key: str = None):
+        self.model = model or os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
         self.client = genai.Client(
             api_key=api_key or os.getenv("GEMINI_API_KEY")
         )
