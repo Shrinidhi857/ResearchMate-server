@@ -28,7 +28,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="ResearchMate API",
     description="Research Paper Analysis, Collaboration, and LaTeX Agent Platform",
-    version="1.0.0",
+    version="1.1.0",
     lifespan=lifespan
 )
 
@@ -54,6 +54,7 @@ def health_check():
         status_code=200,
         content={
             "status": "healthy",
+            "version": "1.1.0",
             "timestamp": datetime.utcnow().isoformat()
         }
     )
